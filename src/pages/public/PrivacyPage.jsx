@@ -63,9 +63,13 @@ export default function PrivacyPage() {
               Compartilhamento
             </h2>
             <p>
-              Não vendemos nem compartilhamos seus dados com terceiros para fins de
-              marketing. Os dados são utilizados apenas internamente para o funcionamento
-              do serviço de reservas e fila.
+              Não vendemos seus dados. Nome, telefone e e-mail são utilizados apenas
+              internamente para o funcionamento do serviço de reservas e fila.
+            </p>
+            <p className="mt-2">
+              Usamos o Pixel da Meta (Facebook/Instagram) para medir o resultado dos nossos
+              anúncios. Ele registra a visita às páginas de reserva e fila e a conclusão de
+              uma reserva ou entrada na fila, sem enviar seu nome, telefone ou e-mail.
             </p>
           </section>
 

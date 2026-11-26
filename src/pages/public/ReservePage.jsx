@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { useQuery } from "@tanstack/react-query";
@@ -18,6 +18,7 @@ import { getAvailableSlots } from "@/lib/publicSlots";
 import { checkCapacity, toMinutes } from "@/lib/capacity";
 import { normalizePhone, formatPhoneMask } from "@/lib/phone";
 import WhatsAppOptInButton from "@/components/public/WhatsAppOptInButton";
+import { initPixel, trackPixel } from "@/lib/metaPixel";
 
 export default function ReservePage() {
   const [step, setStep] = useState(1); // 1: booking, 2: user data
@@ -34,6 +35,10 @@ export default function ReservePage() {
   const [hp, setHp] = useState(""); // honeypot anti-bot
 
   const { restaurantId } = useParams();
+
+  useEffect(() => {
+    initPixel(restaurantId);
+  }, [restaurantId]);
 
   const { data: restaurants = [], isFetched: restaurantFetched } = useQuery({
     queryKey: ["public-restaurant", restaurantId],
@@ -124,6 +129,7 @@ export default function ReservePage() {
       return;
     }
     setDone(true);
+    trackPixel(restaurantId, "Schedule", { content_name: "reserva" });
   };
 
   if (restaurantFetched && !restaurant) {

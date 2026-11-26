@@ -11,6 +11,7 @@ import PublicHeader from "@/components/public/PublicHeader";
 import QueueStatusCard from "@/components/public/QueueStatusCard";
 import { normalizePhone, formatPhoneMask } from "@/lib/phone";
 import { useCalledNotification } from "@/hooks/useCalledNotification";
+import { initPixel, trackPixel } from "@/lib/metaPixel";
 
 const TERMINAL_STATUSES = ["sentado", "removido", "no_show"];
 const storageKey = (restaurantId) => `queue_entry_${restaurantId}`;
@@ -42,6 +43,10 @@ export default function QueuePage() {
     },
   });
   const restaurant = restaurants[0];
+
+  useEffect(() => {
+    initPixel(restaurantId);
+  }, [restaurantId]);
 
   // Busca status (posição calculada no servidor) — sem expor a fila inteira.
   useEffect(() => {
@@ -110,6 +115,7 @@ export default function QueuePage() {
     }
     localStorage.setItem(storageKey(restaurantId), row.id);
     setEntryId(row.id);
+    trackPixel(restaurantId, "Lead", { content_name: "fila" });
   };
 
   if (entryId) {
